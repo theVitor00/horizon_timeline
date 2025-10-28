@@ -1518,6 +1518,7 @@ window.reinitCardSounds = initCardSounds;
           acknowledgeBtn.addEventListener('click', (e) => {
             e.stopPropagation();
             closePopup();
+            popUpController();
           });
         }
 
@@ -1675,7 +1676,7 @@ window.reinitCardSounds = initCardSounds;
           return true;
         }
 
-        // Check if we're in development
+        /* Check if we're in development
         const isDevelopment =
           window.location.hostname === 'localhost' ||
           window.location.hostname === '127.0.0.1' ||
@@ -1688,6 +1689,7 @@ window.reinitCardSounds = initCardSounds;
           console.log('🔧 Development mode - showing popup');
           return true;
         }
+          */
 
         // Production: normal behavior
         const hasAcknowledged = localStorage.getItem(
@@ -1725,8 +1727,12 @@ window.reinitCardSounds = initCardSounds;
       }
 
       function forceShowPopup() {
-        showPopup();
+          showPopup();
       }
+
+
+
+      
 
       // Make debug functions globally available
       window.resetPopup = resetPopup;
